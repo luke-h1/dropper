@@ -21,6 +21,7 @@ Upload options:
   --channel <name>   EAS Update channel
   --notes <text>     Release notes shown on the build page
   --name <name>      Override the app name read from the binary
+  --version <text>   Override the version read from the binary, e.g. 1.0.5-production
   --no-git           Don't record the current git branch and commit
   --no-qr            Don't print a QR code after uploading
 
@@ -55,6 +56,7 @@ const { values: options, positionals } = parseArgs({
     channel: { type: 'string' },
     notes: { type: 'string' },
     name: { type: 'string' },
+    version: { type: 'string' },
     git: { type: 'boolean' },
     qr: { type: 'boolean' },
     help: { type: 'boolean', short: 'h' },
@@ -114,6 +116,7 @@ async function upload(file: string) {
   const input: BuildInput = {
     ...info,
     name: options.name ?? info.name,
+    version: options.version ?? info.version,
     profile: options.profile,
     channel: options.channel,
     notes: options.notes,
